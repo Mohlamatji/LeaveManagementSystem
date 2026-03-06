@@ -1,0 +1,28 @@
+@model IEnumerable<LeaveManagementSystem.Models.LeaveRequest>
+
+<h2>Leave Requests</h2>
+<a asp-action="Create">Submit New Request</a>
+<table class="table">
+    <tr>
+        <th>UserID</th>
+        <th>Type</th>
+        <th>Start</th>
+        <th>End</th>
+        <th>Status</th>
+        <th>Actions</th>
+    </tr>
+@foreach (var request in Model)
+{
+    <tr>
+        <td>@request.UserID</td>
+        <td>@request.Type</td>
+        <td>@request.StartDate.ToShortDateString()</td>
+        <td>@request.EndDate.ToShortDateString()</td>
+        <td>@request.Status</td>
+        <td>
+            <a asp-action="Approve" asp-route-id="@request.RequestID">Approve</a> |
+            <a asp-action="Reject" asp-route-id="@request.RequestID">Reject</a>
+        </td>
+    </tr>
+}
+</table>
